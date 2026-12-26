@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Campus Lost &amp; Found</title>
+<meta name="claude:search" content="Campus Lost and Found Management System for a college. Students register, report lost or found items, search and filter, and send claim requests; an admin dashboard reviews claims, updates item status and keeps an offline register. Clean teal and white design. Similar to a lost property or lost and found portal.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#00717A"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--teal:#00717A;--teal-d:#005a62;--tint:#E6F2F2;--gold:#D7A146;--goldt:#FBF1DC;--ink:#0E283E;--mute:#5B6E7B;--line:#E1E8E8;--bg:#F7F9F7;--card:#fff;--red:#B0413E;--green:#2c7a45;--greent:#E3F4E8;--redt:#F8E5E4;--r:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#3DB8C1;--teal-d:#5cc9d1;--tint:#16373b;--goldt:#3a3020;--ink:#E8EEF1;--mute:#9AAAB5;--line:#27404a;--bg:#0f1b22;--card:#15262f;--red:#e58a87;--green:#7fd09a;--greent:#1b3a28;--redt:#3d2423;color-scheme:dark}}
+:root[data-theme="dark"]{--teal:#3DB8C1;--teal-d:#5cc9d1;--tint:#16373b;--goldt:#3a3020;--ink:#E8EEF1;--mute:#9AAAB5;--line:#27404a;--bg:#0f1b22;--card:#15262f;--red:#e58a87;--green:#7fd09a;--greent:#1b3a28;--redt:#3d2423;color-scheme:dark}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--teal);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px;flex-wrap:wrap;padding:8px 0}
+.brand{font-weight:700;font-size:1.1rem;color:var(--ink);display:flex;align-items:center;gap:8px}.brand:hover{text-decoration:none}
+.brand i{font-style:normal;background:var(--teal);color:#fff;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--mute);padding:8px 12px;border-radius:999px;font-size:.93rem;font-weight:500}
+nav a:hover,nav a.on{background:var(--tint);color:var(--teal);text-decoration:none}
+nav a.cta{background:var(--teal);color:#fff}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d);text-decoration:none;transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#0E283E}.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}.btn.red{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{padding:7px 14px;font-size:.85rem}.btn:disabled{opacity:.5;cursor:default;transform:none}
+main{min-height:70vh;padding:32px 0 56px}
+.hero{background:linear-gradient(135deg,var(--tint),var(--card) 70%);border:1px solid var(--line);border-radius:28px;padding:56px 40px;text-align:center;margin-bottom:32px}
+.hero h1{font-size:2.5rem;margin:0 0 10px;line-height:1.2}.hero h1 span{color:var(--teal)}.hero p{color:var(--mute);max-width:520px;margin:0 auto 26px;font-size:1.05rem}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}.stat b{display:block;font-size:1.9rem;color:var(--teal)}.stat span{color:var(--mute);font-size:.9rem}
+h2{font-size:1.4rem;margin:0 0 14px}.sec{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.15s;display:flex;flex-direction:column;color:var(--ink);cursor:pointer}.card:hover{box-shadow:0 8px 24px rgba(14,40,62,.12);transform:translateY(-2px);text-decoration:none}
+.thumb{height:140px;background:var(--tint);display:grid;place-items:center;font-size:3rem;background-size:cover;background-position:center}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}.cbody h3{margin:0;font-size:1.05rem}.meta{color:var(--mute);font-size:.87rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--teal)}
+.tag.lost{background:var(--goldt);color:var(--gold)}.tag.st{background:var(--line);color:var(--mute)}.tag.Returned,.tag.Approved{background:var(--greent);color:var(--green)}.tag.Rejected{background:var(--redt);color:var(--red)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}.narrow{max-width:520px;margin:0 auto}.wide{max-width:720px;margin:0 auto}
+.panel h1{margin:0 0 4px;font-size:1.6rem}.sub{color:var(--mute);margin:0 0 20px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--tint)}textarea{min-height:100px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.foot{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hint{color:var(--mute);font-size:.85rem}
+.flash{padding:12px 16px;border-radius:12px;margin-bottom:18px;border:1px solid var(--line)}.flash.success{background:var(--greent);color:var(--green)}.flash.error{background:var(--redt);color:var(--red)}.flash.info{background:var(--tint);color:var(--teal)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.filters label{margin:0 0 4px;font-size:.8rem;color:var(--mute)}
+.detail{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}.big{border-radius:var(--r);background:var(--tint);min-height:300px;display:grid;place-items:center;font-size:6rem;background-size:cover;background-position:center}
+dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0}dt{color:var(--mute);font-size:.9rem}dd{margin:0;font-weight:500}
+.scroll{overflow-x:auto}.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92rem}
+.table th{background:var(--tint);color:var(--teal);text-align:left;padding:11px 14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.table td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle}.table select{width:auto;padding:6px 10px}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:36px 0}.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#0E283E;margin-bottom:8px}.step h3{margin:0 0 4px}.step p{margin:0;color:var(--mute);font-size:.92rem}
+footer{border-top:1px solid var(--line);background:var(--card);color:var(--mute);text-align:center;padding:22px;font-size:.88rem}
+@media(max-width:760px){.hero{padding:36px 20px}.hero h1{font-size:1.8rem}.filters,.detail,.row{grid-template-columns:1fr}}
+
+body{background:#e4ebeb}
+#shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(0,0,0,.08)}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:56px}
+.appbar .brand{color:#fff;font-size:1.05rem;flex:1;user-select:none}.appbar .brand i{background:#ffffff33}
+#back{color:#fff;font-size:1.8rem;line-height:1;padding:0 6px 4px 0;cursor:pointer}#theme{background:#ffffff26;border:0;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+#shell .wrap{max-width:none;padding:0 16px}main{padding:18px 0 96px;min-height:80vh}
+#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+#tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;color:var(--mute);font-weight:600;padding:4px 0;border-radius:12px}#tabs a span{font-size:1.25rem;line-height:1.2}
+#tabs a.on{color:var(--teal)}#tabs a:hover{text-decoration:none}#tabs a.fab span{background:var(--gold);color:#0E283E;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-top:-22px;font-size:1.6rem;box-shadow:0 4px 12px rgba(0,0,0,.2);border:3px solid var(--card)}
+#splash{position:fixed;inset:0;background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99;transition:opacity .4s}#splash .logo{font-size:3.5rem;background:#ffffff26;width:96px;height:96px;border-radius:28px;display:grid;place-items:center}
+.hello small{color:var(--mute);font-size:.95rem}.hello h1{margin:2px 0 14px;font-size:1.7rem;line-height:1.2}.hello h1 span{color:var(--teal)}
+.searchbar{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:13px 18px;color:var(--mute);margin-bottom:14px}.searchbar:hover{text-decoration:none;border-color:var(--teal)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.q{border-radius:var(--r);padding:16px;font-weight:700;color:#fff;background:var(--teal);display:flex;flex-direction:column;gap:6px}.q span{font-size:1.6rem}.q.found{background:var(--gold);color:#0E283E}.q:hover{text-decoration:none;filter:brightness(1.05)}.q small{font-weight:500;opacity:.85}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:2px 0 14px;margin:0 -16px;padding-left:16px;scrollbar-width:none}.chips a{flex:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:center;color:var(--ink);font-size:.78rem;font-weight:600;cursor:pointer;min-width:78px}.chips a span{display:block;font-size:1.4rem}.chips a:hover{text-decoration:none;border-color:var(--teal)}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}.thumb{height:110px;font-size:2.4rem}.cbody{padding:10px 12px 12px}.cbody h3{font-size:.95rem}
+.stats{grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:12px 6px}.stat b{font-size:1.4rem}.stat span{font-size:.78rem}
+.detail,.row,.filters{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/3}
+.panel{padding:20px}.steps{grid-template-columns:1fr 1fr}
+.me{text-align:center}.avatar{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;font-size:2.2rem;font-weight:700;display:grid;place-items:center;margin:0 auto 10px}
+.pick{display:block;border-radius:var(--r);padding:22px;margin-bottom:14px;color:#fff;background:var(--teal)}.pick.found{background:var(--gold);color:#0E283E}.pick:hover{text-decoration:none}.pick b{font-size:1.2rem;display:block}.pick span{font-size:2rem}
+html,body,.brand,#tabs a,.btn{touch-action:manipulation}.warn{background:var(--goldt);color:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.88rem}</style></head><body>
+<div id="splash"><div class="logo">🔎</div><b style="font-size:1.3rem">Campus Lost &amp; Found</b><small>HNN College of Engineering</small></div>
+<div id="shell"><header class="appbar"><a id="back" hidden>‹</a><a class="brand" href="#home"><i>🔎</i><span id="ttl">Campus Lost &amp; Found</span></a><button id="theme" aria-label="Toggle theme">🌓</button></header>
+<main><div class="wrap" id="app"></div></main><nav id="tabs"></nav></div>
+<script>
+"use strict";
+const CATS=["ID Card","Books","Water Bottle","Keys","Stationery","Bag","Electronics","Other"];
+const EMO={"ID Card":"🪪","Books":"📚","Water Bottle":"💧","Keys":"🔑","Stationery":"✏️","Bag":"🎒","Electronics":"🎧","Other":"📦"};
+const STS=["Open","Claim Pending","Claim Approved","Returned"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s), today=()=>new Date().toISOString().slice(0,10);
+let mem=null;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
+function sha256(ascii){const rr=(v,a)=>(v>>>a)|(v<<(32-a)),mp=Math.pow,mw=mp(2,32);let i,j,res="";const words=[],bl=ascii.length*8;let hash=sha256.h=sha256.h||[];const k=sha256.k=sha256.k||[];let pc=k.length;const ic={};
+for(let c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
+for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}
+words[words.length]=(bl/mw)|0;words[words.length]=bl;
+for(j=0;j<words.length;){const w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+for(i=0;i<64;i++){const w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+const t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+const t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+for(i=0;i<8;i++)for(j=3;j+1;j--){const b=(hash[i]>>(j*8))&255;res+=(b<16?"0":"")+b.toString(16)}return res}
+const u8=t=>unescape(encodeURIComponent(t));
+async function hp(t,salt){let h=sha256(u8(salt+":"+t));for(let i=0;i<2000;i++)h=sha256(h+salt+u8(t));return "s1:"+h}
+async function pb(t,salt){if(!(crypto&&crypto.subtle))return"";const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:100000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function ok(t,u){return !!(u&&u.pw)&&(u.pw.startsWith("s1:")?u.pw===await hp(t,u.salt):u.pw===await pb(t,u.salt))}
+function seed(){const d=new Date(),dt=n=>new Date(d-n*864e5).toISOString().slice(0,10);
+return{n:10,users:[{id:2,name:"Sample Student",email:"student@campus.edu",usn:"1HC25AD000",pw:"",role:"student"}],
+items:[{id:1,uid:2,name:"Blue water bottle",cat:"Water Bottle",desc:"Steel bottle with a small dent near the cap and a green sticker.",date:dt(1),loc:"Library, ground floor",type:"found",status:"Open",img:"",contact:"student@campus.edu"},
+{id:2,uid:2,name:"College ID card",cat:"ID Card",desc:"ID card in a black holder. First name starts with R.",date:dt(2),loc:"Canteen",type:"lost",status:"Open",img:"",contact:"student@campus.edu"},
+{id:3,uid:2,name:"House keys with red tag",cat:"Keys",desc:"Three keys on a ring with a red keychain.",date:dt(3),loc:"Block B corridor",type:"found",status:"Open",img:"",contact:"student@campus.edu"}],claims:[],offline:[]}}
+let DB=null;
+function load(){const r=ls.get("clf_db");try{DB=r?JSON.parse(r):seed()}catch(e){DB=seed()}if(!r)save()}
+function save(){ls.set("clf_db",JSON.stringify(DB))}
+let me=null;function loadMe(){try{me=JSON.parse(ls.get("clf_me")||"null")}catch(e){me=null}if(me&&!DB.users.find(u=>u.id===me.id))me=null}
+const U=id=>DB.users.find(u=>u.id===id), I=id=>DB.items.find(x=>x.id===+id);
+let msg=null,F={q:"",cat:"",type:"",st:""},armed=null;
+const flash=(t,k="success")=>{msg={t,k}};
+function card(it){return `<a class="card" href="#item-${it.id}"><div class="thumb" ${it.img?`style="background-image:url('${esc(it.img)}')"`:""}>${it.img?"":EMO[it.cat]||"📦"}</div><div class="cbody"><div><span class="tag ${it.type}">${it.type==="lost"?"Lost":"Found"}</span> <span class="tag st">${esc(it.status)}</span></div><h3>${esc(it.name)}</h3><div class="meta">${esc(it.cat)} · ${esc(it.loc)}</div><div class="meta">${esc(it.date)}</div></div></a>`}
+const opts=(a,s)=>a.map(x=>`<option ${x===s?"selected":""}>${esc(x)}</option>`).join("");
+function results(){const q=F.q.toLowerCase();const r=DB.items.filter(i=>(!q||(i.name+i.desc+i.loc).toLowerCase().includes(q))&&(!F.cat||i.cat===F.cat)&&(!F.type||i.type===F.type)&&(!F.st||i.status===F.st)).sort((a,b)=>b.id-a.id);
+return r.length?`<p class="meta">${r.length} result(s)</p><div class="grid">${r.map(card).join("")}</div>`:`<div class="panel empty">No items match. Try fewer filters, or <a href="#lost">report your lost item</a>.</div>`}
+function tabs(r){return "";return `<div class="tabs">${[["admin","Dashboard"],["admin-items","Items"],["admin-offline","Offline Register"],["admin-users","Users"]].map(([h,l])=>`<a class="btn sm ${r===h?"":"ghost"}" href="#${h}">${l}</a>`).join("")}</div>`}
+const need=(role)=>!me?(flash("Please log in to continue.","info"),location.hash="login",true):(role&&me.role!==role?(flash("Admin access only.","error"),location.hash="home",true):false);
+const V={
+home(){const rec=[...DB.items].sort((a,b)=>b.id-a.id).slice(0,6),n=t=>DB.items.filter(i=>i.type===t).length;
+return `<div class="hello"><small>${me?"Hi, "+esc(me.name.split(" ")[0])+" 👋":"Welcome 👋"}</small><h1>Lost something?<br><span>Find it here.</span></h1></div><a class="searchbar" href="#search">🔍 Search lost or found items</a>
+<div class="quick"><a class="q" href="#lost"><span>😟</span>Report Lost<small>I lost something</small></a><a class="q found" href="#found"><span>🙌</span>Report Found<small>I found something</small></a></div>
+<div class="chips">${CATS.map(c=>`<a data-cat="${esc(c)}"><span>${EMO[c]}</span>${esc(c)}</a>`).join("")}</div>
+<div class="stats"><div class="stat"><b>${n("lost")}</b><span>Lost</span></div><div class="stat"><b>${n("found")}</b><span>Found</span></div><div class="stat"><b>${DB.items.filter(i=>i.status==="Returned").length}</b><span>Returned</span></div></div>
+<div class="sec" style="margin-top:20px"><h2>Recently reported</h2><a href="#search">See all</a></div>${rec.length?`<div class="grid">${rec.map(card).join("")}</div>`:`<div class="panel empty">Nothing reported yet.</div>`}
+<div class="steps"><div class="step"><b>1</b><h3>Report</h3><p>Add details and a photo.</p></div><div class="step"><b>2</b><h3>Search</h3><p>Filter reports to spot your item.</p></div><div class="step"><b>3</b><h3>Claim</h3><p>Send proof of ownership.</p></div><div class="step"><b>4</b><h3>Collect</h3><p>Collect after admin verification.</p></div></div>`},
+register(){return `<div class="panel narrow"><h1>Create your account</h1><p class="sub">It takes less than a minute.</p><form data-f="register"><label>Full name</label><input name="name" required><div class="row"><div><label>College email</label><input type="email" name="email" required></div><div><label>USN</label><input name="usn" placeholder="1HC25AD001" required></div></div><label>Password</label><input type="password" name="pw" minlength="6" required><div class="hint">At least 6 characters.</div><div class="foot"><button class="btn">Register</button><span class="hint">Already registered? <a href="#login">Log in</a></span></div></form></div>`},
+login(){return `<div class="panel"><h1>Welcome back</h1><p class="sub">Log in to report, search and claim items.</p><form data-f="login"><label>Email</label><input type="email" name="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" required><label>Password</label><input type="password" name="pw" autocomplete="current-password" required><div class="foot"><button class="btn">Log in</button><span class="hint">New here? <a href="#register">Create an account</a></span></div></form></div>`},
+report(k){if(need())return"";return `<div class="panel wide"><h1>Report ${k==="lost"?"Lost":"Found"} Item</h1><p class="sub">${k==="lost"?"Tell us what you lost and where you last saw it.":"Thanks for helping! Describe what you found and where."}</p><form data-f="report" data-k="${k}"><div class="row"><div><label>Item name</label><input name="name" placeholder="e.g. Blue water bottle" required></div><div><label>Category</label><select name="cat">${opts(CATS)}</select></div></div><div class="row"><div><label>Date ${k}</label><input type="date" name="date" max="${today()}" value="${today()}" required></div><div><label>Location ${k}</label><input name="loc" placeholder="e.g. Library, Block B" required></div></div><label>Description</label><textarea name="desc" placeholder="Colour, brand, marks, anything that helps identify it" required></textarea><div class="row"><div><label>Upload image (optional)</label><input type="file" name="img" accept="image/*"></div><div><label>Contact details</label><input name="contact" placeholder="Phone or email" required></div></div>${k==="found"?`<p class="hint">Tip: you can also hand the item in at the college collection point, if one is available.</p>`:""}<div class="foot"><button class="btn ${k==="found"?"gold":""}">Submit ${k==="lost"?"Lost":"Found"} Item</button><a href="#home">Cancel</a></div></form></div>`},
+search(){return `<h2>Search items</h2><div class="filters"><div><label>Search</label><input data-flt="q" value="${esc(F.q)}" placeholder="Item, description or place"></div><div><label>Category</label><select data-flt="cat"><option value="">All</option>${opts(CATS,F.cat)}</select></div><div><label>Lost / Found</label><select data-flt="type"><option value="">All</option><option value="lost" ${F.type==="lost"?"selected":""}>Lost</option><option value="found" ${F.type==="found"?"selected":""}>Found</option></select></div><div><label>Status</label><select data-flt="st"><option value="">All</option>${opts(STS,F.st)}</select></div></div><div id="res">${results()}</div>`},
+item(id){const it=I(id);if(!it)return V.nf();const rp=U(it.uid);return `<a href="#search">← Back to search</a><div class="detail" style="margin-top:16px"><div class="big" ${it.img?`style="background-image:url('${esc(it.img)}')"`:""}>${it.img?"":EMO[it.cat]||"📦"}</div><div class="panel"><span class="tag ${it.type}">${it.type==="lost"?"Lost":"Found"}</span> <span class="tag st">${esc(it.status)}</span><h1 style="margin:10px 0 0">${esc(it.name)}</h1><dl><dt>Category</dt><dd>${esc(it.cat)}</dd><dt>Date ${it.type}</dt><dd>${esc(it.date)}</dd><dt>Location</dt><dd>${esc(it.loc)}</dd><dt>Description</dt><dd>${esc(it.desc)}</dd><dt>Reported by</dt><dd>${esc(rp?rp.name:"Student")}</dd></dl>${it.status==="Returned"?`<div class="flash success">This item has been returned to its owner.</div>`:`<a class="btn" href="#claim-${it.id}">${it.type==="found"?"Request to Claim":"I found this item"}</a>`}</div></div>`},
+claim(id){if(need())return"";const it=I(id);if(!it)return V.nf();if(it.status==="Returned"||it.uid===me.id){flash(it.uid===me.id?"You reported this item, so you can’t claim it.":"This item has already been returned.","info");location.hash="item-"+id;return""}
+return `<div class="panel narrow"><h1>Claim request</h1><p class="sub">The administrator will review your request and verify ownership.</p><form data-f="claim" data-id="${it.id}"><label>Item</label><input value="#${it.id} · ${esc(it.name)}" disabled><label>Your name</label><input name="name" value="${esc(me.name)}" required><label>Contact details</label><input name="contact" placeholder="Phone or email" required><label>${it.type==="found"?"Proof of ownership":"Where and when you found it"}</label><textarea name="proof" placeholder="${it.type==="found"?"Describe unique marks, contents, or anything only the owner would know":"Share details so the owner can be matched"}" required></textarea><div class="foot"><button class="btn">Submit Claim Request</button><a href="#item-${it.id}">Cancel</a></div></form></div>`},
+my(){if(need())return"";const its=DB.items.filter(i=>i.uid===me.id).sort((a,b)=>b.id-a.id),cl=DB.claims.filter(c=>c.uid===me.id).sort((a,b)=>b.id-a.id);
+return `<h2>My reports</h2>${its.length?`<div class="grid">${its.map(card).join("")}</div>`:`<div class="panel empty">You haven’t reported anything yet.</div>`}<h2 style="margin-top:36px">My claim requests</h2>${cl.length?`<div class="scroll"><table class="table"><tr><th>Item</th><th>Submitted</th><th>Status</th></tr>${cl.map(c=>`<tr><td><a href="#item-${c.iid}">${esc((I(c.iid)||{}).name)}</a></td><td>${esc(c.date)}</td><td><span class="tag ${c.status}">${c.status}</span></td></tr>`).join("")}</table></div>`:`<div class="panel empty">No claim requests yet.</div>`}`},
+admin(){if(need("admin"))return"";const n=f=>DB.items.filter(f).length,st=[["Total Reports",DB.items.length],["Lost Items",n(i=>i.type==="lost")],["Found Items",n(i=>i.type==="found")],["Returned Items",n(i=>i.status==="Returned")],["Pending Claims",DB.claims.filter(c=>c.status==="Pending").length]];
+const cl=[...DB.claims].sort((a,b)=>(b.status==="Pending")-(a.status==="Pending")||b.id-a.id);
+return tabs("admin")+`<div class="stats">${st.map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div><h2>Claim requests</h2>${cl.length?`<div class="scroll"><table class="table"><tr><th>Item</th><th>Claimant</th><th>Contact</th><th>Proof / details</th><th>Status</th><th></th></tr>${cl.map(c=>`<tr><td><a href="#item-${c.iid}">${esc((I(c.iid)||{}).name)}</a></td><td>${esc(c.name)}</td><td>${esc(c.contact)}</td><td>${esc(c.proof)}</td><td><span class="tag ${c.status}">${c.status}</span></td><td>${c.status==="Pending"?`<button class="btn sm" data-a="approve" data-id="${c.id}">Approve</button> <button class="btn sm red" data-a="reject" data-id="${c.id}">Reject</button>`:""}</td></tr>`).join("")}</table></div>`:`<div class="panel empty">No claim requests yet.</div>`}<p style="margin-top:32px"><button class="btn sm red" data-a="reset" data-c="1">Reset all demo data</button></p>`},
+"admin-items"(){if(need("admin"))return"";return tabs("admin-items")+`<h2>All reported items</h2>${DB.items.length?`<div class="scroll"><table class="table"><tr><th>ID</th><th>Item</th><th>Type</th><th>Category</th><th>Location</th><th>Date</th><th>Status</th><th></th></tr>${[...DB.items].sort((a,b)=>b.id-a.id).map(i=>`<tr><td>#${i.id}</td><td><a href="#item-${i.id}">${esc(i.name)}</a></td><td><span class="tag ${i.type}">${i.type}</span></td><td>${esc(i.cat)}</td><td>${esc(i.loc)}</td><td>${esc(i.date)}</td><td><select data-st="${i.id}">${opts(STS,i.status)}</select></td><td><button class="btn sm red" data-a="del" data-id="${i.id}" data-c="1">Delete</button></td></tr>`).join("")}</table></div>`:`<div class="panel empty">No items yet.</div>`}`},
+"admin-offline"(){if(need("admin"))return"";const f=DB.items.filter(i=>i.type==="found");return tabs("admin-offline")+`<h2>Offline item register</h2><p class="sub">Record found belongings handed in at the college collection point (proposed workflow).</p><div class="panel" style="margin-bottom:24px"><form data-f="offline"><div class="row"><div><label>Found item</label><select name="iid" required>${f.map(i=>`<option value="${i.id}">#${i.id} · ${esc(i.name)}</option>`).join("")}</select></div><div><label>Date submitted</label><input type="date" name="date" value="${today()}" required></div></div><div class="row"><div><label>Submitted by</label><input name="by" required></div><div><label>Storage location</label><input name="loc" placeholder="e.g. Admin office, cupboard 2" required></div></div><label>Physical status</label><select name="ps"><option>In storage</option><option>Handed over</option></select><div class="foot"><button class="btn" ${f.length?"":"disabled"}>Add to register</button></div></form></div>${DB.offline.length?`<div class="scroll"><table class="table"><tr><th>Item</th><th>Date</th><th>Submitted by</th><th>Found at</th><th>Storage</th><th>Status</th></tr>${[...DB.offline].reverse().map(o=>{const i=I(o.iid)||{};return `<tr><td>#${o.iid} ${esc(i.name)}</td><td>${esc(o.date)}</td><td>${esc(o.by)}</td><td>${esc(i.loc)}</td><td>${esc(o.loc)}</td><td>${esc(o.ps)}</td></tr>`}).join("")}</table></div>`:""}`},
+"admin-users"(){if(need("admin"))return"";return tabs("admin-users")+`<h2>Registered users</h2><div class="scroll"><table class="table"><tr><th>ID</th><th>Name</th><th>Email</th><th>USN</th><th>Role</th></tr>${DB.users.map(u=>`<tr><td>${u.id}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.usn)}</td><td>${u.role}</td></tr>`).join("")}</table></div>`},
+new(){return `<h2>What would you like to report?</h2><a class="pick" href="#lost"><span>😟</span><b>I lost something</b>Tell us what and where</a><a class="pick found" href="#found"><span>🙌</span><b>I found something</b>Help it reach its owner</a>`},
+profile(){if(need())return"";const adm=me.role==="admin",u=U(me.id)||{};return `<div class="panel me"><div class="avatar">${esc(me.name[0]||"?")}</div><h1>${esc(me.name)}</h1><p class="sub">${adm?"Administrator":esc(u.usn)+" · "+esc(u.email)}</p>${adm?"":`<div class="stats"><div class="stat"><b>${DB.items.filter(i=>i.uid===me.id).length}</b><span>Reports</span></div><div class="stat"><b>${DB.claims.filter(c=>c.uid===me.id).length}</b><span>Claims</span></div><div class="stat"><b>${DB.items.filter(i=>i.uid===me.id&&i.status==="Returned").length}</b><span>Returned</span></div></div>`}<p style="margin-top:20px"><button class="btn red" data-a="logout">Log out</button></p></div>`},
+"admin-login"(){const has=DB.users.some(u=>u.role==="admin");return `<div class="panel"><h1>${has?"Admin sign in":"Set up admin"}</h1><p class="sub">${has?"Authorised staff only.":"Create the administrator ID and password for this app. Keep them private."}</p><form data-f="${has?"adminlogin":"adminsetup"}"><label>Admin ID</label><input name="aid" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" minlength="4" required><label>Password</label><input type="password" name="pw" minlength="8" autocomplete="${has?"current-password":"new-password"}" required>${has?"":`<label>Confirm password</label><input type="password" name="pw2" minlength="8" required>`}<div class="foot"><button class="btn">${has?"Sign in":"Create admin"}</button><a href="#login">Back</a></div></form></div>`},
+nf(){return `<div class="panel narrow empty"><h1>Not found</h1><p>We couldn’t find that page.</p><a class="btn" href="#home">Back to home</a></div>`}};
+const TT={home:"Campus Lost & Found",search:"Search",new:"Report",lost:"Report Lost Item",found:"Report Found Item",my:"My Activity",profile:"Profile",login:"Log in",register:"Create account","admin-login":"Admin",admin:"Dashboard","admin-items":"Items","admin-offline":"Offline Register","admin-users":"Users"};
+function render(){const h=location.hash.slice(1)||"home";let m,html;
+if(m=h.match(/^(item|claim)-(\d+)$/))html=V[m[1]](m[2]);else if(h==="lost"||h==="found")html=V.report(h);else html=(V[h]||V.nf)();
+const adm=me&&me.role==="admin",on=r=>h===r||(r==="new"&&(h==="lost"||h==="found"))?"on":"";
+const T=me?(adm?[["admin","Dashboard","📊"],["admin-items","Items","📦"],["admin-offline","Offline","🗂️"],["admin-users","Users","👥"],["profile","Account","👤"]]:[["home","Home","🏠"],["search","Search","🔍"],["new","Report","＋"],["my","Activity","📋"],["profile","Profile","👤"]]):[["home","Home","🏠"],["search","Search","🔍"],["lost","Report","＋"],["login","Log in","🔑"],["register","Join","✨"]];
+$("#tabs").innerHTML=T.map(([r,l,i])=>`<a href="#${r}" class="${on(r)} ${r==="new"||(r==="lost"&&!me)?"fab":""}"><span>${i}</span>${l}</a>`).join("");
+const sub=/^(item|claim)-/.test(h)||h==="lost"||h==="found"||h==="admin-login";$("#back").hidden=!sub;
+$("#ttl").textContent=/^item-/.test(h)?"Item details":/^claim-/.test(h)?"Claim request":(TT[h]||"Campus Lost & Found");
+if(html!==""){$("#app").innerHTML=(msg?`<div class="flash ${msg.k}">${esc(msg.t)}</div>`:"")+html;msg=null;scrollTo(0,0)}}
+addEventListener("hashchange",()=>{armed=null;render()});
+document.addEventListener("input",e=>{const k=e.target.dataset.flt;if(k){F[k]=e.target.value;$("#res").innerHTML=results()}});
+document.addEventListener("change",e=>{const k=e.target.dataset.flt;if(k){F[k]=e.target.value;$("#res").innerHTML=results()}
+const s=e.target.dataset.st;if(s){I(s).status=e.target.value;save();flash("Status updated.");render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
+if(b.dataset.c&&armed!==b){if(armed){armed.textContent=armed.dataset.t}b.dataset.t=b.textContent;b.textContent="Click again to confirm";armed=b;return}
+armed=null;
+if(a==="logout"){me=null;ls.del("clf_me");flash("You have been logged out.","info");location.hash==="#home"?render():location.hash="home";render();return}
+if(a==="approve"||a==="reject"){const c=DB.claims.find(x=>x.id===id);c.status=a==="approve"?"Approved":"Rejected";const it=I(c.iid);
+if(a==="approve")it.status="Claim Approved";else if(!DB.claims.some(x=>x.iid===c.iid&&x.status==="Pending")&&it.status==="Claim Pending")it.status="Open";save();flash("Claim "+c.status.toLowerCase()+".");render()}
+if(a==="del"){DB.items=DB.items.filter(i=>i.id!==id);DB.claims=DB.claims.filter(c=>c.iid!==id);DB.offline=DB.offline.filter(o=>o.iid!==id);save();flash("Record deleted.","info");render()}
+if(a==="reset"){ls.del("clf_db");ls.del("clf_me");me=null;load();flash("Demo data reset.","info");location.hash="home";render()}});
+function shrink(f){return new Promise(res=>{if(!f||!f.size)return res("");const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res("");im.src=r.result};r.onerror=()=>res("");r.readAsDataURL(f)})}
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f));
+if(k==="register"){const em=d.email.trim().toLowerCase();if(DB.users.some(u=>u.email===em)){flash("That email is already registered.","error");return render()}
+const sl=rnd();DB.users.push({id:DB.n++,name:d.name.trim(),email:em,usn:d.usn.trim().toUpperCase(),pw:await hp(d.pw.trim(),sl),salt:sl,role:"student"});save();flash("Account created. Please log in.");location.hash="login";render()}
+if(k==="login"){const u=DB.users.find(x=>x.role==="student"&&x.email===d.email.trim().toLowerCase());if(u&&await ok(d.pw.trim(),u)){me={id:u.id,name:u.name,role:u.role};ls.set("clf_me",JSON.stringify(me));location.hash=u.role==="admin"?"admin":"home";render()}else{flash("Incorrect email or password.","error");render()}}
+if(k==="report"){const img=await shrink(f.img.files[0]);DB.items.push({id:DB.n++,uid:me.id,name:d.name.trim(),cat:d.cat,desc:d.desc.trim(),date:d.date,loc:d.loc.trim(),type:f.dataset.k,status:"Open",img,contact:d.contact.trim()});save();flash(`Your ${f.dataset.k} item report has been submitted.`);location.hash="my";render()}
+if(k==="claim"){const it=I(f.dataset.id);DB.claims.push({id:DB.n++,iid:it.id,uid:me.id,name:d.name.trim(),contact:d.contact.trim(),proof:d.proof.trim(),status:"Pending",date:today()});if(it.status==="Open")it.status="Claim Pending";save();flash("Claim request sent. The administrator will review it.");location.hash="my";render()}
+if(k==="offline"){DB.offline.push({id:DB.n++,iid:+d.iid,date:d.date,by:d.by.trim(),loc:d.loc.trim(),ps:d.ps});save();flash("Added to the offline register.");render()}});
+let tries=0,lock=0,taps=0,tapT=0,SOK=false;
+try{localStorage.setItem("clf_t","1");SOK=localStorage.getItem("clf_t")==="1"&&/^https?:$/.test(location.protocol)}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+addEventListener("unhandledrejection",()=>{flash("Something went wrong. Please try again.","error");render()});
+$("#back").addEventListener("click",()=>{history.length>1?history.back():location.hash="home"});
+$("#theme").addEventListener("click",()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");d.dataset.theme=c==="dark"?"light":"dark";ls.set("clf_theme",d.dataset.theme)});
+{const t=ls.get("clf_theme");if(t)document.documentElement.dataset.theme=t}
+document.querySelector(".brand").addEventListener("click",e=>{const n=Date.now();taps=n-tapT<2500?taps+1:1;tapT=n;if(taps>=5){taps=0;e.preventDefault();location.hash="admin-login"}});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(c){F={q:"",cat:c.dataset.cat,type:"",st:""};location.hash="search"}});
+document.addEventListener("submit",async e=>{const f=e.target,k=f.dataset.f;if(k!=="adminlogin"&&k!=="adminsetup")return;e.preventDefault();const d=Object.fromEntries(new FormData(f)),aid=d.aid.trim().toLowerCase();
+const go=u=>{me={id:u.id,name:u.name,role:"admin"};ls.set("clf_me",JSON.stringify(me));location.hash="admin";render()};
+if(k==="adminsetup"){if(DB.users.some(u=>u.role==="admin")||d.pw.trim()!==d.pw2.trim()){flash(d.pw.trim()!==d.pw2.trim()?"Passwords do not match.":"Admin already set up.","error");return render()}
+const sl=rnd(),u={id:DB.n++,name:"Administrator",email:aid,usn:"",pw:await hp(d.pw.trim(),sl),salt:sl,role:"admin"};DB.users.push(u);save();return go(u)}
+if(Date.now()<lock){flash("Too many attempts. Try again in a minute.","error");return render()}
+const u=DB.users.find(x=>x.role==="admin"&&x.email===aid);if(u&&await ok(d.pw.trim(),u)){tries=0;return go(u)}
+if(++tries>=5){lock=Date.now()+60000;tries=0}flash("Incorrect admin ID or password.","error");render()});
+try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+load();loadMe();render();setTimeout(()=>{const sp=$("#splash");sp.style.opacity=0;setTimeout(()=>sp.remove(),400)},900);
+</script></body></html>
